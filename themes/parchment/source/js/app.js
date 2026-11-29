@@ -175,8 +175,9 @@
       var list;
 
       if (!terms.length) {
-        list = posts.slice(0, 8);
-        metaEl.textContent = '共收录 ' + posts.length + ' 篇文章 · 最近更新';
+        var regularPosts = posts.filter(function (p) { return !p.hiddenFromRecent; });
+        list = regularPosts.slice(0, 8);
+        metaEl.textContent = '共收录 ' + regularPosts.length + ' 篇文章 · 最近更新';
       } else {
         var hits = posts
           .map(function (p) { return { post: p, s: scorePost(p, terms) }; })

@@ -4,13 +4,14 @@
     <nav class="site-nav" aria-label="主导航">
       <%
         var p = page.path || '';
+        var postSec = is_post() ? get_post_section(page) : null;
         for (var name in theme.menu) {
           var url = theme.menu[name];
           if (!url || url === '/search/' || url === '/search') continue;
           var key = url.replace(/^\//, '').replace(/\/$/, '');
           var active = key === ''
             ? is_home()
-            : (p === key + '/index.html' || p.indexOf(key + '/') === 0);
+            : (p === key + '/index.html' || p.indexOf(key + '/') === 0 || (postSec && key === postSec.path));
       %>
         <a class="nav-link<%= active ? ' is-active' : '' %>" href="<%- url_for(url) %>"<%- active ? ' aria-current="page"' : '' %>><%= name %></a>
       <% } %>

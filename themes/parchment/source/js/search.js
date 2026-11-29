@@ -79,8 +79,9 @@
     if (!posts) return;
     var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) {
+      var regularCount = posts.filter(function (p) { return !p.hiddenFromRecent; }).length;
       resultsEl.innerHTML = '';
-      metaEl.textContent = '共收录 ' + posts.length + ' 篇文章';
+      metaEl.textContent = '共收录 ' + regularCount + ' 篇文章';
       return;
     }
     var hits = posts

@@ -1,3 +1,6 @@
+<%
+  var activeSection = typeof specialSection !== 'undefined' && specialSection ? specialSection : null;
+%>
 <div class="post-list">
 <% posts.forEach(function (post) {
   var raw = String(post.excerpt || post.content || '')
@@ -13,7 +16,8 @@
     .replace(/\s+/g, ' ');
   if (ex.length > 140) ex = ex.substring(0, 140) + '…';
 
-  var hasCats = post.categories && post.categories.length;
+  var subCats = activeSection ? get_post_subcategories(post, activeSection) : [];
+  var hasCats = activeSection ? subCats.length > 0 : (post.categories && post.categories.length);
   var tagItems = [];
   if (post.tags && post.tags.length) {
     post.tags.forEach(function (t) {
@@ -33,14 +37,23 @@
     <% } %>
     <% if (hasCats || tagItems.length) { %>
       <div class="post-row-meta">
-        <% if (hasCats) { %>
-          <% post.categories.forEach(function (c) { %>
-            <a class="meta-cat" href="<%- url_for(c.path) %>"><%= c.name %></a>
+        <% if (activeSection) { %>
+          <% subCats.forEach(function (sub) { %>
+            <a class="meta-cat" href="<%- url_for(sub.path) %>"><%= sub.name %></a>
+          <% }) %>
+          <% tagItems.forEach(function (t) { %>
+            <span class="meta-tag meta-tag-static">#<%= t.name %></span>
+          <% }) %>
+        <% } else { %>
+          <% if (hasCats) { %>
+            <% post.categories.forEach(function (c) { %>
+              <a class="meta-cat" href="<%- url_for(c.path) %>"><%= c.name %></a>
+            <% }) %>
+          <% } %>
+          <% tagItems.forEach(function (t) { %>
+            <a class="meta-tag" href="<%- url_for(t.path) %>">#<%= t.name %></a>
           <% }) %>
         <% } %>
-        <% tagItems.forEach(function (t) { %>
-          <a class="meta-tag" href="<%- url_for(t.path) %>">#<%= t.name %></a>
-        <% }) %>
       </div>
     <% } %>
   </article>

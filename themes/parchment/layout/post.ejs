@@ -1,4 +1,8 @@
-<% var stats = reading_stats(page.content); %>
+<%
+  var stats = reading_stats(page.content);
+  var postSection = get_post_section(page);
+  var postSubcats = postSection ? get_post_subcategories(page, postSection) : [];
+%>
 <div class="article-shell">
   <article class="article">
     <header class="article-header">
@@ -7,17 +11,31 @@
         <time datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
         <span class="meta-sep" aria-hidden="true">·</span>
         <span><%= stats.formatted %></span>
-        <% if (page.categories && page.categories.length) { %>
+        <% if (postSection) { %>
           <span class="meta-sep" aria-hidden="true">·</span>
-          <% page.categories.forEach(function (c) { %>
-            <a class="meta-cat" href="<%- url_for(c.path) %>"><%= c.name %></a>
+          <a class="meta-cat" href="<%- url_for(postSection.path + '/') %>"><%= postSection.name %></a>
+          <% postSubcats.forEach(function (sub) { %>
+            <a class="meta-cat" href="<%- url_for(sub.path) %>"><%= sub.name %></a>
           <% }) %>
-        <% } %>
-        <% if (page.tags && page.tags.length) { %>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <% page.tags.forEach(function (t) { %>
-            <a class="meta-tag" href="<%- url_for(t.path) %>">#<%= t.name %></a>
-          <% }) %>
+          <% if (page.tags && page.tags.length) { %>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <% page.tags.forEach(function (t) { %>
+              <span class="meta-tag meta-tag-static">#<%= t.name %></span>
+            <% }) %>
+          <% } %>
+        <% } else { %>
+          <% if (page.categories && page.categories.length) { %>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <% page.categories.forEach(function (c) { %>
+              <a class="meta-cat" href="<%- url_for(c.path) %>"><%= c.name %></a>
+            <% }) %>
+          <% } %>
+          <% if (page.tags && page.tags.length) { %>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <% page.tags.forEach(function (t) { %>
+              <a class="meta-tag" href="<%- url_for(t.path) %>">#<%= t.name %></a>
+            <% }) %>
+          <% } %>
         <% } %>
       </div>
     </header>

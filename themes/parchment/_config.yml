@@ -6,6 +6,12 @@ menu:
   分类: /categories/
   归档: /archives/
   关于: /about/
+  AI 笔记: /ai-notes/
+
+# 独立隐藏专区：从首页/归档/公共分类/公共标签排除，挂载到独立路由
+special_sections:
+  - name: AI 笔记
+    path: ai-notes
 
 # 个人信息（首页与关于页的资料卡）
 avatar: /images/avatar.jpg

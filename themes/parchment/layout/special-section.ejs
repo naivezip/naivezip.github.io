@@ -1,0 +1,25 @@
+<header class="page-header">
+  <% if (page.special_subcategory) { %>
+    <a class="section-eyebrow section-eyebrow-link" href="<%- url_for(page.special_section.path + '/') %>"><%= page.special_section.name %></a>
+    <h1 class="page-title"><%= page.special_subcategory.name %></h1>
+    <p class="page-subtitle">共 <%= page.total_posts %> 篇</p>
+  <% } else { %>
+    <h1 class="page-title"><%= page.special_section.name %></h1>
+    <p class="page-subtitle">共 <%= page.total_posts %> 篇</p>
+  <% } %>
+</header>
+<% if (page.special_subcategories && page.special_subcategories.length > 0) { %>
+  <nav class="section-filter" aria-label="子分类筛选">
+    <a class="section-filter-link<%= !page.special_subcategory ? ' is-active' : '' %>" href="<%- url_for(page.special_section.path + '/') %>"<%- !page.special_subcategory ? ' aria-current="page"' : '' %>>全部</a>
+    <% page.special_subcategories.forEach(function (sub) { %>
+      <% var isSubActive = page.special_subcategory && page.special_subcategory.slug === sub.slug; %>
+      <a class="section-filter-link<%= isSubActive ? ' is-active' : '' %>" href="<%- url_for(sub.path) %>"<%- isSubActive ? ' aria-current="page"' : '' %>><%= sub.name %></a>
+    <% }) %>
+  </nav>
+<% } %>
+<% if (page.posts && page.posts.length) { %>
+  <%- partial('_partial/post-list', { posts: page.posts, specialSection: page.special_section }) %>
+  <%- partial('_partial/pagination') %>
+<% } else { %>
+  <p class="page-subtitle">暂无内容。</p>
+<% } %>
