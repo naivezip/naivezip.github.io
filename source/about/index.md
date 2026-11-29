@@ -3,9 +3,7 @@ title: 关于
 date: 2026-03-24 21:11:28
 ---
 
-你好，我是 **naive**，一名 *wannabe wizard*。
-
-**Be AI-Native** 是我的个人技术博客，记录在 AI-Native 工程实践、Agent 工作流编排以及系统与网络排障过程中的思考与笔记。你可以在 GitHub 上找到我：[@naivezip](https://github.com/naivezip)。
+这里是 **naive** 的个人技术博客，记录 AI-Native 工程实践、Agent 工作流实验，以及日常踩坑与排障复盘。
 
 ## 开源贡献
 
