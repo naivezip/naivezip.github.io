@@ -15,3 +15,4 @@ date: 2026-03-24 21:11:28
 ## 原创项目
 
 - [pi-swarm](https://github.com/naivezip/pi-swarm)（TypeScript）：受 Antigravity Swarm 启发、为 Pi Coding Agent 构建的多智能体协作工具
+- [learn-with-obsidian](https://github.com/naivezip/learn-with-obsidian)（Agent Skill）：在多轮会话中通过 `opencli` 获取课程或原始学习资料的完整内容，整理为自洽、教材级质量的 Obsidian Markdown 讲义笔记库，可通过 `npx skills add naivezip/learn-with-obsidian -g -y` 安装
