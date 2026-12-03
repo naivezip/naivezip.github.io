@@ -15,30 +15,6 @@
 }
 
 @font-face {
-  font-family: 'Lora';
-  src: url('/fonts/lora-latin.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lora';
-  src: url('/fonts/lora-italic-latin.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'JetBrains Mono';
   src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
   font-weight: 400 600;
@@ -81,7 +57,7 @@
 
   /* Typography */
   --font-serif: 'Newsreader', 'Zhuque Fangsong', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
-  --font-sans: 'Lora', 'LXGW WenKai Screen', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout & Motion */
@@ -839,9 +815,11 @@ a {
   border-left: 2px solid var(--accent);
   background-color: #F5F1EB;
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  color: var(--ink-muted);
-  font-size: 0.97rem;
-  line-height: 1.78;
+  color: #575049;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.03125rem;
+  line-height: 1.82;
 }
 
 .prose blockquote p {
@@ -858,6 +836,11 @@ a {
 
 .prose blockquote strong {
   color: var(--ink);
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
 }
 
 /* Inline Code */
