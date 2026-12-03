@@ -33,7 +33,7 @@
   --border-strong: rgba(28, 25, 23, 0.18);
 
   --ink: #1C1917;
-  --ink-body: #332E2A;
+  --ink-body: #3a352f;
   --ink-muted: #6B635B;
   --ink-faint: #92887E;
 
@@ -93,12 +93,18 @@ body {
   background-color: var(--bg);
   color: var(--ink-body);
   font-family: var(--font-sans);
+  font-weight: 350;
   font-size: 1.03125rem;
   line-height: 1.82;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+strong {
+  font-weight: 500;
+  color: #1f1c19;
 }
 
 body.is-modal-open,
@@ -761,8 +767,8 @@ a {
 }
 
 .prose strong {
-  color: var(--ink);
-  font-weight: 600;
+  color: #1f1c19;
+  font-weight: 500;
 }
 
 .prose em {
